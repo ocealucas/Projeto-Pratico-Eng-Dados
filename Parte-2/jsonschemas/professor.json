@@ -1,0 +1,56 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "mat_professor",
+      "departamento_cod_departamento",
+      "cpf"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {},
+      "mat_professor": {
+        "bsonType": "string",
+        "maxLength": 12
+      },
+      "departamento_cod_departamento": {
+        "bsonType": "string",
+        "maxLength": 5,
+        "description": "FK -> departamento.cod_departamento"
+      },
+      "cpf": {
+        "bsonType": "string",
+        "maxLength": 12,
+        "description": "FK -> usuario.cpf"
+      },
+      "formacao": {
+        "bsonType": [
+          "string",
+          "null"
+        ],
+        "maxLength": 45
+      },
+      "data_admissao": {
+        "bsonType": [
+          "date",
+          "null"
+        ]
+      },
+      "tipo_jornada_trabalho": {
+        "bsonType": [
+          "string",
+          "null"
+        ],
+        "maxLength": 45
+      },
+      "salario": {
+        "bsonType": [
+          "double",
+          "int",
+          "null"
+        ],
+        "minimum": 0
+      }
+    }
+  }
+}

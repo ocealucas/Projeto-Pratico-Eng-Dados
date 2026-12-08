@@ -1,0 +1,40 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "id_turma",
+      "disciplina",
+      "ano",
+      "semestre"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {},
+      "id_turma": {
+        "bsonType": "int"
+      },
+      "disciplina": {
+        "bsonType": "string",
+        "maxLength": 8,
+        "description": "FK -> disciplina.cod_disciplina"
+      },
+      "turma": {
+        "bsonType": [
+          "int",
+          "null"
+        ],
+        "description": "número/código da turma"
+      },
+      "ano": {
+        "bsonType": "int",
+        "description": "FK -> semestre.ano"
+      },
+      "semestre": {
+        "bsonType": "int",
+        "description": "FK -> semestre.semestre",
+        "minimum": 1,
+        "maximum": 2
+      }
+    }
+  }
+}

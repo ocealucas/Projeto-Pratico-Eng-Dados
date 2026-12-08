@@ -1,0 +1,22 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "codProjeto"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {},
+      "codProjeto": {
+        "bsonType": "int"
+      },
+      "descricao": {
+        "bsonType": [
+          "string",
+          "null"
+        ],
+        "maxLength": 45
+      }
+    }
+  }
+}

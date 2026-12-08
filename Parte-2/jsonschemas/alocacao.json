@@ -1,0 +1,26 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "id_turma",
+      "id_horario",
+      "id_sala"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {},
+      "id_turma": {
+        "bsonType": "int",
+        "description": "FK -> turma.id_turma"
+      },
+      "id_horario": {
+        "bsonType": "int",
+        "description": "FK -> horario.id_horario"
+      },
+      "id_sala": {
+        "bsonType": "int",
+        "description": "FK -> sala.id_sala"
+      }
+    }
+  }
+}

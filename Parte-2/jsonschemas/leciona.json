@@ -1,0 +1,22 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "id_turma",
+      "mat_professor"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {},
+      "id_turma": {
+        "bsonType": "int",
+        "description": "FK -> turma.id_turma"
+      },
+      "mat_professor": {
+        "bsonType": "string",
+        "maxLength": 12,
+        "description": "FK -> professor.mat_professor"
+      }
+    }
+  }
+}

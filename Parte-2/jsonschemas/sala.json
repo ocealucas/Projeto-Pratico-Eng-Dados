@@ -1,0 +1,22 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "id_sala"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {},
+      "id_sala": {
+        "bsonType": "int"
+      },
+      "descricao": {
+        "bsonType": [
+          "string",
+          "null"
+        ],
+        "maxLength": 45
+      }
+    }
+  }
+}

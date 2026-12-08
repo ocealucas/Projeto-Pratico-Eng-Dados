@@ -1,0 +1,37 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "ano",
+      "semestre"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {},
+      "ano": {
+        "bsonType": "int",
+        "minimum": 1900,
+        "maximum": 2100
+      },
+      "semestre": {
+        "bsonType": "int",
+        "minimum": 1,
+        "maximum": 2
+      },
+      "data_inicio": {
+        "bsonType": [
+          "string",
+          "null"
+        ],
+        "maxLength": 45
+      },
+      "data_fim": {
+        "bsonType": [
+          "string",
+          "null"
+        ],
+        "maxLength": 45
+      }
+    }
+  }
+}

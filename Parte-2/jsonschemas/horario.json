@@ -1,0 +1,26 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "id_horario",
+      "dia",
+      "slot"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {},
+      "id_horario": {
+        "bsonType": "int"
+      },
+      "dia": {
+        "bsonType": "int",
+        "minimum": 1,
+        "maximum": 7
+      },
+      "slot": {
+        "bsonType": "int",
+        "minimum": 1
+      }
+    }
+  }
+}

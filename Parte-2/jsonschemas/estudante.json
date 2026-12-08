@@ -1,0 +1,40 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "mat_estudante",
+      "Usuario_cpf"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {},
+      "mat_estudante": {
+        "bsonType": "string",
+        "maxLength": 12
+      },
+      "MC": {
+        "bsonType": [
+          "double",
+          "decimal",
+          "int",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 10
+      },
+      "Usuario_cpf": {
+        "bsonType": "string",
+        "maxLength": 12,
+        "description": "FK -> usuario.cpf"
+      },
+      "ano_ingresso": {
+        "bsonType": [
+          "int",
+          "null"
+        ],
+        "minimum": 1900,
+        "maximum": 2100
+      }
+    }
+  }
+}

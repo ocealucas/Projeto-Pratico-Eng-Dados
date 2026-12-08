@@ -1,0 +1,193 @@
+{
+  "usuario": [
+    {
+      "key": {
+        "cpf": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "key": {
+        "login": 1
+      },
+      "options": {
+        "unique": true
+      }
+    }
+  ],
+  "departamento": [
+    {
+      "key": {
+        "cod_departamento": 1
+      },
+      "options": {
+        "unique": true
+      }
+    }
+  ],
+  "professor": [
+    {
+      "key": {
+        "mat_professor": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "key": {
+        "cpf": 1
+      },
+      "options": {
+        "unique": true
+      }
+    }
+  ],
+  "estudante": [
+    {
+      "key": {
+        "mat_estudante": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "key": {
+        "Usuario_cpf": 1
+      },
+      "options": {
+        "unique": true
+      }
+    }
+  ],
+  "curso": [
+    {
+      "key": {
+        "idCurso": 1
+      },
+      "options": {
+        "unique": true
+      }
+    }
+  ],
+  "vinculo": [
+    {
+      "key": {
+        "idVinculo": 1
+      },
+      "options": {
+        "unique": true
+      }
+    }
+  ],
+  "projeto": [
+    {
+      "key": {
+        "codProjeto": 1
+      },
+      "options": {
+        "unique": true
+      }
+    }
+  ],
+  "plano": [
+    {
+      "key": {
+        "Estudante_Usuario_matricula": 1,
+        "Professor_Usuario_matricula": 1,
+        "Projeto_idProjeto": 1
+      },
+      "options": {
+        "unique": true
+      }
+    }
+  ],
+  "disciplina": [
+    {
+      "key": {
+        "cod_disciplina": 1
+      },
+      "options": {
+        "unique": true
+      }
+    }
+  ],
+  "semestre": [
+    {
+      "key": {
+        "ano": 1,
+        "semestre": 1
+      },
+      "options": {
+        "unique": true
+      }
+    }
+  ],
+  "turma": [
+    {
+      "key": {
+        "id_turma": 1
+      },
+      "options": {
+        "unique": true
+      }
+    }
+  ],
+  "leciona": [
+    {
+      "key": {
+        "id_turma": 1,
+        "mat_professor": 1
+      },
+      "options": {
+        "unique": true
+      }
+    }
+  ],
+  "cursa": [
+    {
+      "key": {
+        "mat_estudante": 1,
+        "id_turma": 1
+      },
+      "options": {
+        "unique": true
+      }
+    }
+  ],
+  "sala": [
+    {
+      "key": {
+        "id_sala": 1
+      },
+      "options": {
+        "unique": true
+      }
+    }
+  ],
+  "horario": [
+    {
+      "key": {
+        "id_horario": 1
+      },
+      "options": {
+        "unique": true
+      }
+    }
+  ],
+  "alocacao": [
+    {
+      "key": {
+        "id_turma": 1,
+        "id_horario": 1,
+        "id_sala": 1
+      },
+      "options": {
+        "unique": true
+      }
+    }
+  ]
+}

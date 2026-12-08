@@ -1,0 +1,42 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "cod_disciplina",
+      "nome",
+      "depto_responsavel"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {},
+      "cod_disciplina": {
+        "bsonType": "string",
+        "maxLength": 8
+      },
+      "nome": {
+        "bsonType": "string",
+        "maxLength": 45
+      },
+      "creditos": {
+        "bsonType": [
+          "int",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "pre_req": {
+        "bsonType": [
+          "string",
+          "null"
+        ],
+        "maxLength": 8,
+        "description": "FK -> disciplina.cod_disciplina (auto-relacionamento)"
+      },
+      "depto_responsavel": {
+        "bsonType": "string",
+        "maxLength": 5,
+        "description": "FK -> departamento.cod_departamento"
+      }
+    }
+  }
+}

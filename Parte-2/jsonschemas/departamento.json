@@ -1,0 +1,47 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "cod_departamento",
+      "nome"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {},
+      "cod_departamento": {
+        "bsonType": "string",
+        "maxLength": 5
+      },
+      "nome": {
+        "bsonType": "string",
+        "maxLength": 45
+      },
+      "orcamento": {
+        "bsonType": [
+          "double",
+          "int",
+          "long",
+          "decimal",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "chefe": {
+        "bsonType": [
+          "string",
+          "null"
+        ],
+        "maxLength": 12,
+        "description": "FK -> professor.mat_professor"
+      },
+      "comissao": {
+        "bsonType": [
+          "double",
+          "int",
+          "null"
+        ],
+        "minimum": 0
+      }
+    }
+  }
+}

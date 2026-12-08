@@ -1,0 +1,38 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "idVinculo",
+      "Estudante_mat_estudante",
+      "Curso_idCurso"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {},
+      "idVinculo": {
+        "bsonType": "int"
+      },
+      "Estudante_mat_estudante": {
+        "bsonType": "string",
+        "maxLength": 7,
+        "description": "FK -> estudante.mat_estudante"
+      },
+      "Curso_idCurso": {
+        "bsonType": "int",
+        "description": "FK -> curso.idCurso"
+      },
+      "data_entrada": {
+        "bsonType": [
+          "date",
+          "null"
+        ]
+      },
+      "data_saida": {
+        "bsonType": [
+          "date",
+          "null"
+        ]
+      }
+    }
+  }
+}

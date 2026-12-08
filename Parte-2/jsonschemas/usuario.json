@@ -1,0 +1,56 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "cpf",
+      "nome",
+      "data_nascimento",
+      "login",
+      "senha"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {},
+      "cpf": {
+        "bsonType": "long",
+        "description": "PK - BIGINT"
+      },
+      "nome": {
+        "bsonType": "string",
+        "maxLength": 45
+      },
+      "data_nascimento": {
+        "bsonType": "date"
+      },
+      "email": {
+        "bsonType": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "bsonType": "string",
+          "maxLength": 45,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        }
+      },
+      "telefone": {
+        "bsonType": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "bsonType": "string",
+          "maxLength": 45
+        }
+      },
+      "login": {
+        "bsonType": "string",
+        "maxLength": 45
+      },
+      "senha": {
+        "bsonType": "string",
+        "maxLength": 32
+      }
+    }
+  }
+}

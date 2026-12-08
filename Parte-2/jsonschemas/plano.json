@@ -1,0 +1,35 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "Estudante_Usuario_matricula",
+      "Professor_Usuario_matricula",
+      "Projeto_idProjeto"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {},
+      "Estudante_Usuario_matricula": {
+        "bsonType": "string",
+        "maxLength": 12,
+        "description": "FK -> estudante.mat_estudante"
+      },
+      "Professor_Usuario_matricula": {
+        "bsonType": "string",
+        "maxLength": 12,
+        "description": "FK -> professor.mat_professor"
+      },
+      "Projeto_idProjeto": {
+        "bsonType": "int",
+        "description": "FK -> projeto.codProjeto"
+      },
+      "ano": {
+        "bsonType": [
+          "string",
+          "null"
+        ],
+        "maxLength": 45
+      }
+    }
+  }
+}

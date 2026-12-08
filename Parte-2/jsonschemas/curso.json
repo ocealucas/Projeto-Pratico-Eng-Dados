@@ -1,0 +1,49 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "idCurso",
+      "nome",
+      "campus"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {},
+      "idCurso": {
+        "bsonType": "int"
+      },
+      "nome": {
+        "bsonType": "string",
+        "maxLength": 100
+      },
+      "grau": {
+        "enum": [
+          "Bacharelado",
+          "Licenciatura",
+          "Tecnológico",
+          null
+        ]
+      },
+      "turno": {
+        "enum": [
+          "Matutino",
+          "Vespertino",
+          "Noturno",
+          "Integral",
+          null
+        ]
+      },
+      "campus": {
+        "bsonType": "string",
+        "maxLength": 100
+      },
+      "nivel": {
+        "enum": [
+          "Graduação",
+          "Pós-graduação",
+          null
+        ]
+      }
+    }
+  }
+}
