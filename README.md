@@ -1,12 +1,10 @@
-# Projeto-Pratico-Eng-Dados
-
 # Trabalho Prático de Engenharia de Dados
 
 **Disciplina:** Engenharia de Dados
 **Professor:** André Britto de Carvalho
 **Grupo:** Lucas André Mendonça Océa e Victor Gabriel Gomes Oliveira
 
-Este repositório contém as **Partes 1 e 2** do trabalho prático: aplicações de CRUD sobre um banco relacional (PostgreSQL) e um banco não relacional (MongoDB), ambos hospedados na AWS, a partir do esquema `universidade` trabalhado em aula.
+Este repositório contém as **Partes 1 e 2** do trabalho prático: aplicações de CRUD em Python sobre um banco relacional (PostgreSQL, AWS RDS) e um banco não relacional (MongoDB, AWS EC2), a partir do esquema `universidade` trabalhado em aula.
 
 ---
 
@@ -17,8 +15,7 @@ Este repositório contém as **Partes 1 e 2** do trabalho prático: aplicações
 - [Estrutura do repositório](#estrutura-do-repositório)
 - [Parte 1 – CRUD Relacional](#parte-1--crud-relacional)
 - [Parte 2 – Modelagem e CRUD NoSQL](#parte-2--modelagem-e-crud-nosql)
-- [Como executar](#como-executar)
-- [Demonstração dos efeitos no banco](#demonstração-dos-efeitos-no-banco)
+- [Demonstração](#demonstração)
 
 ---
 
@@ -27,17 +24,18 @@ Este repositório contém as **Partes 1 e 2** do trabalho prático: aplicações
 | Parte | Banco | Hospedagem | Entidades do CRUD |
 |------|-------|-----------|-------------------|
 | 1 | PostgreSQL | AWS RDS | `usuario`, `professor`, `leciona`, `turma` |
-| 2 | MongoDB | AWS (EC2 / DocumentDB) | `usuario`, `estudante`, `vinculo`, `curso` |
+| 2 | MongoDB | AWS EC2 | `usuario`, `estudante`, `vinculo`, `curso` |
 
-Ambos os bancos contêm **todas** as tabelas/estruturas do esquema `universidade`; o CRUD é implementado apenas para as entidades listadas acima.
+O esquema `universidade` tem 16 tabelas no PostgreSQL. Na Parte 2, todas elas foram mapeadas para coleções MongoDB (12 coleções, mais uma coleção auxiliar de contadores), mas o CRUD é implementado apenas para as entidades listadas acima.
 
 ---
 
 ## Tecnologias
 
-- **Linguagem/framework:** Python 3.12 + psycopg2 / pymongo
-- **SGBD relacional:** PostgreSQL (AWS RDS)
-- **SGBD NoSQL:** MongoDB (AWS)
+- **Linguagem:** Python 3
+- **Bibliotecas:** `psycopg2-binary` (Parte 1), `pymongo` e `python-dotenv` (Parte 2)
+- **SGBD relacional:** PostgreSQL no AWS RDS
+- **SGBD NoSQL:** MongoDB em instância AWS EC2
 - **Versionamento:** Git / GitHub
 
 ---
@@ -46,24 +44,31 @@ Ambos os bancos contêm **todas** as tabelas/estruturas do esquema `universidade
 
 ```
 .
-├── parte1_relacional/
-│   ├── sql/universidade.sql      # script do esquema + dados originais
-│   ├── db.py                     # conexão com o PostgreSQL
+├── Parte-1/
+│   ├── README.md
+│   ├── universidade-dump-engdados.sql   # esquema + dados originais (16 tabelas)
+│   ├── criar_tabelas.py                 # executa o dump no PostgreSQL
+│   ├── conferir.py                      # conta as linhas das 4 tabelas do CRUD
 │   ├── crud_usuario.py
 │   ├── crud_professor.py
+│   ├── crud_turma.py
 │   ├── crud_leciona.py
-│   └── crud_turma.py
-├── parte2_nosql/
-│   ├── modelagem.md              # projeto lógico e decisões de mapeamento
-│   ├── migracao.py               # carga das tabelas relacionais no MongoDB
-│   ├── validators/               # JSON Schema de cada coleção
-│   ├── db.py                     # conexão com o MongoDB
-│   ├── crud_usuario.py
-│   ├── crud_estudante.py
-│   ├── crud_vinculo.py
-│   └── crud_curso.py
-├── docs/prints/                  # evidências do efeito de cada operação
-├── .env.example
+│   └── crud_parte1_completo_comprimido.mp4
+├── Parte-2/
+│   ├── mapeamento/                      # scripts mongosh que criam as coleções (01 a 13)
+│   ├── jsonschemas/                     # versão alternativa dos esquemas (ver nota abaixo)
+│   ├── crud/
+│   │   ├── README.md
+│   │   ├── main.py                      # menu interativo
+│   │   ├── conexao.py                   # conexão, tradução de erros, contadores
+│   │   ├── usuario.py
+│   │   ├── estudante.py
+│   │   ├── vinculo.py
+│   │   ├── curso.py
+│   │   ├── requirements.txt
+│   │   ├── _.env.example                # copiar para .env
+│   │   └── _.gitignore
+│   └── crud-parte-2_comprimido.mp4
 └── README.md
 ```
 
@@ -71,7 +76,7 @@ Ambos os bancos contêm **todas** as tabelas/estruturas do esquema `universidade
 
 ## Parte 1 – CRUD Relacional
 
-Programa que se comunica com o PostgreSQL hospedado na AWS e executa operações de manipulação de dados.
+Programas de terminal que se conectam ao PostgreSQL no AWS RDS e executam operações de manipulação de dados. Cada tabela tem seu próprio script, com um menu interativo.
 
 ### Operações implementadas
 
@@ -84,17 +89,30 @@ Para cada tabela (`usuario`, `professor`, `leciona`, `turma`):
 | Update | `UPDATE` | Altera atributos de um registro existente |
 | Delete | `DELETE` | Remove um registro pela chave primária |
 
+Em cada operação o programa mostra o estado do registro **antes** e **depois**.
+
 ### Restrições respeitadas
 
-As restrições já são garantidas pelo próprio SGBD (PK, FK, `NOT NULL`, `CHECK`). A aplicação trata os erros retornados (ex.: violação de chave estrangeira ao remover um `professor` referenciado em `leciona`).
+As restrições (PK, FK, `NOT NULL`, `CHECK`, `UNIQUE`) são garantidas pelo próprio SGBD. A aplicação exibe o erro retornado pelo banco quando uma restrição é violada (por exemplo, remover um `professor` referenciado em `leciona`).
+
+### Como executar
+
+```bash
+cd Parte-1
+pip install psycopg2-binary
+python criar_tabelas.py     # apenas na primeira vez: cria o schema e carrega os dados
+python crud_usuario.py      # ou crud_professor.py, crud_turma.py, crud_leciona.py
+```
+
+A senha do banco é solicitada a cada execução e não fica no código. Mais detalhes em [`Parte-1/README.md`](Parte-1/README.md).
 
 ---
 
 ## Parte 2 – Modelagem e CRUD NoSQL
 
-### 2.1 Pesquisa e escolha do SGBD
+### 2.1 SGBD escolhido
 
-Foram estudadas as principais famílias de bancos NoSQL:
+Foram consideradas as principais famílias de bancos NoSQL:
 
 | Modelo | Exemplos | Característica |
 |-------|----------|----------------|
@@ -103,105 +121,97 @@ Foram estudadas as principais famílias de bancos NoSQL:
 | Colunar | Cassandra, HBase | Otimizado para grandes volumes e escrita distribuída |
 | Grafo | Neo4j | Foco em relacionamentos |
 
-**SGBD escolhido:** MongoDB (exigido pela disciplina), modelo orientado a documentos.
+**SGBD escolhido:** MongoDB (modelo orientado a documentos), hospedado em uma instância EC2 da AWS.
 
 ### 2.2 Projeto lógico – mapeamento relacional → MongoDB
 
-Todas as tabelas do script `universidade` foram representadas como coleções. Critérios utilizados:
+Critérios utilizados:
 
-- **Referência** (armazenar o `_id` de outro documento): quando a entidade é acessada de forma independente ou o relacionamento é N:N / tem alta cardinalidade.
-- **Embutimento** (documento aninhado): quando os dados são sempre lidos juntos e pertencem a um único "pai" (relação 1:1 ou 1:poucos).
+- **Referência** (guardar a chave de outro documento): quando a entidade é acessada de forma independente.
+- **Embutimento** (documento ou array aninhado): quando os dados pertencem a um único "pai" e são lidos junto com ele.
 
 | Tabela relacional | Coleção MongoDB | Estratégia |
 |------------------|-----------------|-----------|
-| `usuario` | `usuarios` | Coleção própria |
-| `estudante` | `estudantes` | Referência a `usuarios` |
-| `curso` | `cursos` | Coleção própria |
-| `vinculo` | `vinculos` | Referências a `estudantes` e `cursos` |
-| _[demais tabelas]_ | _[...]_ | _[...]_ |
+| `usuario` | `usuarios` | Coleção própria (`_id` = cpf) |
+| `professor` | `professores` | Referencia `usuarios` (cpf) e `departamentos` |
+| `departamento` | `departamentos` | Coleção própria |
+| `curso` | `cursos` | Coleção própria (`_id` gerado por contador) |
+| `estudante` | `estudantes` | Referencia `usuarios` (cpf) |
+| `vinculo` | `estudantes.vinculos[]` | **Embutido** em `estudantes`; referencia `cursos` |
+| `plano` | `estudantes.planos[]` | **Embutido** em `estudantes`; referencia `projetos` e `professores` |
+| `projeto` | `projetos` | Coleção própria |
+| `disciplina` | `disciplinas` | Referencia `disciplinas` (pré-requisito) e `departamentos` |
+| `semestre` | `semestres` | Coleção própria (índice único em ano + semestre) |
+| `sala` | `salas` | Coleção própria (`_id` gerado por contador) |
+| `horario` | `horarios` | Coleção própria (`_id` gerado por contador) |
+| `turma` | `turmas` | Referencia `disciplinas` e `semestres` |
+| `leciona` | `turmas.professores[]` | **Embutido** em `turmas` (lista de matrículas de professores) |
+| `alocacao` | `turmas.alocacoes[]` | **Embutido** em `turmas`; referencia `horarios` e `salas` |
+| `cursa` | `matriculas` | Coleção própria; referencia `estudantes` e `turmas` |
+| _(sem equivalente)_ | `contadores` | Substitui o `SERIAL` do PostgreSQL |
 
-> Detalhamento completo em [`parte2_nosql/modelagem.md`](parte2_nosql/modelagem.md).
+Os scripts de criação das coleções (validadores, índices e comentários sobre a origem de cada campo) estão em [`Parte-2/mapeamento/`](Parte-2/mapeamento/), numerados de `01` a `13`.
+
+> **Nota:** a pasta `Parte-2/jsonschemas/` contém uma versão alternativa dos esquemas, com uma coleção por tabela e nomes de campos iguais aos do relacional (por exemplo `Usuario_cpf`). O modelo efetivamente usado pelo CRUD é o de `mapeamento/`.
 
 ### 2.3 Garantia das restrições
 
 | Restrição | Como é garantida no MongoDB |
 |----------|------------------------------|
-| **Chave** (PK / UNIQUE) | `_id` ou índice `unique` (`createIndex({campo: 1}, {unique: true})`) |
-| **Not null** | `required` no `$jsonSchema` da coleção |
-| **Domínio** | `bsonType`, `enum`, `minimum`/`maximum`, `pattern` no `$jsonSchema` |
-| **Integridade referencial** | Não é nativa: verificada na aplicação antes de inserir/atualizar (existência do documento referenciado) e antes de remover (bloqueio ou remoção em cascata) |
+| **Chave** (PK / UNIQUE) | `_id` e índices `unique` (alguns com `partialFilterExpression`, para ignorar valores nulos) |
+| **Not null / domínio** | `required`, `bsonType`, `enum`, `maxLength` etc. no `$jsonSchema` da coleção |
+| **Integridade referencial** | Não é nativa: a aplicação verifica a existência do documento referenciado antes de gravar |
+| **`ON DELETE SET NULL`** | Aplicação: `update_many` colocando `null` nos campos que referenciam o documento removido |
+| **`ON DELETE CASCADE`** | Aplicação: `delete_many` (por exemplo, remover `matriculas` ao excluir um estudante) |
+| **`SERIAL`** | Coleção `contadores` com `find_one_and_update` e `$inc` |
 
-Exemplo de validador:
+Exemplo real (`mapeamento/05_estudantes.js`): unicidade do CPF, ignorando documentos sem CPF.
 
 ```js
-db.createCollection("usuarios", {
-  validator: {
-    $jsonSchema: {
-      bsonType: "object",
-      required: ["login", "nome"],
-      properties: {
-        login: { bsonType: "string" },
-        nome:  { bsonType: "string" }
-      }
-    }
-  }
-});
-db.usuarios.createIndex({ login: 1 }, { unique: true });
+db.estudantes.createIndex(
+  { cpf: 1 },
+  { unique: true, partialFilterExpression: { cpf: { $type: ["int", "long"] } } }
+);
 ```
 
 ### 2.4 CRUD NoSQL
 
-Para cada coleção (`usuarios`, `estudantes`, `vinculos`, `cursos`):
+Para as entidades `usuario`, `estudante`, `vinculo` e `curso`:
 
 | Operação | Método MongoDB |
 |---------|----------------|
-| Create | `insertOne` / `insertMany` |
-| Read | `find` / `findOne` |
-| Update | `updateOne` |
-| Delete | `deleteOne` |
+| Create | `insert_one` |
+| Read | `find_one` / `find` |
+| Update | `update_one` com `$set` |
+| Delete | `delete_one` (mais os efeitos em cascata descritos acima) |
+
+Como `vinculo` é embutido em `estudantes`, o CRUD de vínculo opera sobre o array `vinculos` do documento do estudante.
+
+### Como executar
+
+```bash
+# 1. Criar as coleções (uma vez), a partir da pasta Parte-2/mapeamento
+mongosh "mongodb://<usuario>:<senha>@<ip-da-ec2>:27017/universidade?authSource=universidade" --file 01_usuarios.js
+# ... repetir para 02 até 13
+
+# 2. Rodar o CRUD
+cd Parte-2/crud
+pip install -r requirements.txt
+cp _.env.example .env        # preencher MONGO_URI com o IP público da EC2 e a senha
+python main.py
+```
+
+Mais detalhes (efeito de cada `DELETE` e limitações) em [`Parte-2/crud/README.md`](Parte-2/crud/README.md).
 
 ---
 
-## Como executar
+## Demonstração
 
-1. Clonar o repositório:
-   ```bash
-   git clone https://github.com/<usuario>/<repositorio>.git
-   cd <repositorio>
-   ```
-2. Instalar dependências:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Copiar `.env.example` para `.env` e preencher as credenciais da AWS:
-   ```env
-   PG_HOST=<endpoint-rds>
-   PG_PORT=5432
-   PG_DB=universidade
-   PG_USER=<usuario>
-   PG_PASSWORD=<senha>
+O funcionamento de cada CRUD, mostrando o estado do banco **antes** e **depois** de cada operação, está gravado em vídeo:
 
-   MONGO_URI=mongodb://<usuario>:<senha>@<host>:27017/universidade
-   ```
-4. Executar:
-   ```bash
-   python parte1_relacional/main.py   # CRUD PostgreSQL
-   python parte2_nosql/migracao.py    # carga do esquema no MongoDB
-   python parte2_nosql/main.py        # CRUD MongoDB
-   ```
-
----
-
-## Demonstração dos efeitos no banco
-
-Para cada método é exibido o estado do banco **antes** e **depois** da operação. As evidências estão em [`docs/prints/`](docs/prints/).
-
-| Operação | Evidência |
-|---------|-----------|
-| Insert usuário (PostgreSQL) | `docs/prints/p1_insert_usuario.png` |
-| Update turma (PostgreSQL) | `docs/prints/p1_update_turma.png` |
-| Insert estudante (MongoDB) | `docs/prints/p2_insert_estudante.png` |
-| Delete vínculo (MongoDB) | `docs/prints/p2_delete_vinculo.png` |
-| _[...]_ | _[...]_ |
+| Parte | Vídeo |
+|------|-------|
+| 1 – PostgreSQL | [`Parte-1/crud_parte1_completo_comprimido.mp4`](Parte-1/crud_parte1_completo_comprimido.mp4) |
+| 2 – MongoDB | [`Parte-2/crud-parte-2_comprimido.mp4`](Parte-2/crud-parte-2_comprimido.mp4) |
 
 A avaliação final será feita por apresentação ao professor no fim do semestre.
