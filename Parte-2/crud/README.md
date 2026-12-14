@@ -6,10 +6,10 @@ no MongoDB hospedado na AWS (EC2).
 ## Como rodar
 ```bash
 pip install -r requirements.txt
-cp .env.example .env      # preencha MONGO_URI com o IP público da EC2 e a senha
+cp _.env.example .env     # preencha MONGO_URI com o IP público da EC2 e a senha
 python main.py
 ```
-Pré-requisito: coleções criadas com os scripts `mongo/01_*.js ... 13_*.js`.
+Pré-requisito: coleções criadas com os scripts `../mapeamento/01_*.js ... 13_*.js` (executar com `mongosh`).
 
 ## Estrutura
 | Arquivo | Conteúdo |
