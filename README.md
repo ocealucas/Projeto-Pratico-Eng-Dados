@@ -16,6 +16,7 @@ Este repositório contém as **Partes 1 e 2** do trabalho prático: aplicações
 - [Parte 1 – CRUD Relacional](#parte-1--crud-relacional)
 - [Parte 2 – Modelagem e CRUD NoSQL](#parte-2--modelagem-e-crud-nosql)
 - [Demonstração](#demonstração)
+- [Declaração de Uso de Inteligência Artificial](#declaração-de-uso-de-inteligência-artificial)
 
 ---
 
@@ -214,4 +215,7 @@ O funcionamento de cada CRUD, mostrando o estado do banco **antes** e **depois**
 | 1 – PostgreSQL | [`Parte-1/crud_parte1_completo_comprimido.mp4`](Parte-1/crud_parte1_completo_comprimido.mp4) |
 | 2 – MongoDB | [`Parte-2/crud-parte-2_comprimido.mp4`](Parte-2/crud-parte-2_comprimido.mp4) |
 
-A avaliação final será feita por apresentação ao professor no fim do semestre.
+
+## Declaração de uso de Inteligência Artificial
+
+Utilizamos o assistente Claude (Anthropic) como apoio na elaboração deste trabalho, nas seguintes atividades: redação e organização do relatório / revisão do README do repositório / explicação de conceitos de MongoDB / edição de código. As decisões de projeto e a execução e o teste do CRUD foram realizados pelo grupo. Revisamos o conteúdo gerado antes da entrega e assumimos a responsabilidade por ele.
